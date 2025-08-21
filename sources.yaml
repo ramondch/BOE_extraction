@@ -1,0 +1,6 @@
+
+- name: boe_open_data
+  scope: national
+  type: boe_api_sumario
+  base: https://www.boe.es/datosabiertos/api/boe/sumario
+  pdf_resolver: auto

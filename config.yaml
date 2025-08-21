@@ -1,0 +1,62 @@
+# Ventana temporal por defecto si no se pasa por CLI
+period_default: daily # daily|weekly|monthly
+
+
+# Palabras clave para filtrar FEV (minúsculas, sin tildes por normalización)
+keywords_any:
+  # FV
+  - fotovoltaic
+  - planta fotovolta
+  - parque solar
+  - instalacion fotovolta
+  # Eólica
+  - eolic
+  - aerogenerador
+  - subestacion electric
+  - linea de evacuac
+  - evacuac
+  # Almacenamiento
+  - bateri
+  - almacenamiento energetic
+  - acumulaci
+  # Trámites típicos
+  - autorizacion administrativa
+  - autorizacion administrativa previa
+  - autorizacion administrativa de construcc
+  - autorizacion de explotac
+  - declaracion de impacto ambiental
+  - informacion public
+
+keywords_not:
+  - oposiciones
+  - nombramientos
+  - sancion
+  - beca
+  - convenio
+  - correccion de errores
+
+
+# Rutas locales
+data_dir: ./data
+pdf_dir: ./data/pdfs
+sqlite_path: ./data/boe_fevi.db
+
+
+# Nube (opcional): usa UNO de los dos bloques si lo configuras
+# aws:
+# enabled: false
+# bucket: your-bucket
+# prefix: boe-fev
+# region: eu-west-1
+
+
+# azure:
+# enabled: false
+# container: your-container
+# prefix: boe-fev
+
+
+# Concurrencia
+http_max_workers: 6
+http_timeout_s: 20
+retry_attempts: 4
